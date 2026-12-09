@@ -24,7 +24,7 @@ import type {
   Supplier,
   UserAccount,
   UserRole
-} from '../src/storage/types';
+} from './types';
 
 function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('base64');
@@ -583,7 +583,7 @@ export class SqliteService {
         cashierId: payload.cashierId, cashierName, subtotal, discount: payload.invoiceDiscount,
         totalAmount, paidAmount, remainingBalance, cashAmount: netCash, bankAmount: rawBank,
         changeGiven, paymentMethod: finalMethod, isCreditSale: payload.isCreditSale || remainingBalance > 0,
-        status: 'COMPLETED', notes: payload.notes, isDemo: false, createdAt: now
+        status: 'COMPLETED' as const, notes: payload.notes, isDemo: false, createdAt: now
       };
     })();
   }
@@ -741,7 +741,7 @@ export class SqliteService {
         closedByUserId: userId, closedByName: closedName, openingBalance: Number(sh.openingBalance),
         cashSales: Number(sh.cashSales), bankTransfers: Number(sh.bankTransfers), cashExpenses: Number(sh.cashExpenses),
         cashDeposits: Number(sh.cashDeposits), cashWithdrawals: Number(sh.cashWithdrawals), cashRefunds: Number(sh.cashRefunds),
-        expectedClosingBalance: expected, actualClosingBalance: actualBalance, difference: diff, status: 'CLOSED',
+        expectedClosingBalance: expected, actualClosingBalance: actualBalance, difference: diff, status: 'CLOSED' as const,
         notes: notes || String(sh.notes), isDemo: false, openedAt: Number(sh.openedAt), closedAt: now
       };
     })();

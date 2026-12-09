@@ -16,7 +16,7 @@ import type {
   StoreSettings,
   Supplier,
   UserAccount
-} from '../src/storage/types';
+} from './types';
 
 export interface AshriElectronAPI {
   initialize: () => Promise<AppSnapshot>;

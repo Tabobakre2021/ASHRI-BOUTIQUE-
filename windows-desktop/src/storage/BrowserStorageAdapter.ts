@@ -618,7 +618,7 @@ export class BrowserStorageAdapter implements IStorageAdapter {
     return JSON.stringify({ checksum, payload: snap }, null, 2);
   }
 
-  async restoreBackupJson(json: string): Promise<AppSnapshot> {
+  async restoreBackupJson(json: string, _actorId?: number): Promise<AppSnapshot> {
     const parsed = JSON.parse(json) as { checksum: string; payload: AppSnapshot };
     const actual = await sha256Hex(JSON.stringify(parsed.payload));
     if (actual !== parsed.checksum) throw new Error('فشل التحقق من سلامة النسخة الاحتياطية');
